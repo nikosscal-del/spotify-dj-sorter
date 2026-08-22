@@ -1,0 +1,295 @@
+:root {
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #0f0f0f;
+  background-color: #f6f6f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.field input {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 4px 0 12px;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 0.9rem;
+}
+
+.success {
+  color: #1b7a3d;
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+}
+
+button.primary {
+  background: #1db954;
+  color: #fff;
+  border-color: #1db954;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.connect-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.connect-panel.connected {
+  background: #eefaf1;
+}
+
+.actions-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.playlist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.playlist-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+}
+
+.playlist-item img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.playlist-item.selected {
+  border-color: #1db954;
+  box-shadow: 0 0 0 2px #1db954 inset;
+}
+
+.playlist-name {
+  font-weight: 600;
+}
+
+.playlist-meta {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.stat-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.missing-metadata {
+  margin: 8px 0;
+  font-size: 0.85rem;
+}
+
+.order-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.order-columns table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.order-columns th,
+.order-columns td {
+  padding: 4px 6px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.order-columns tr.low-confidence {
+  color: #a15c00;
+}
+
+.transition-row td {
+  padding: 2px 6px 6px;
+  border-bottom: none;
+}
+
+.transition-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.transition-badge.good {
+  background: #dff5e4;
+  color: #1b7a3d;
+}
+
+.transition-badge.ok {
+  background: #fff2d6;
+  color: #8a5a00;
+}
+
+.transition-badge.bad {
+  background: #fbdede;
+  color: #a3231a;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  max-width: 420px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: #f0f0f0;
+    background-color: #202124;
+  }
+
+  .panel {
+    background: #2a2b2e;
+    border-color: #3d3e42;
+  }
+
+  .connect-panel.connected {
+    background: #16321f;
+  }
+
+  button {
+    background: #2a2b2e;
+    color: #f0f0f0;
+    border-color: #4a4b4f;
+  }
+
+  .field input {
+    background: #1b1c1e;
+    color: #f0f0f0;
+    border-color: #4a4b4f;
+  }
+
+  .order-columns th,
+  .order-columns td {
+    border-color: #3d3e42;
+  }
+
+  .modal {
+    background: #2a2b2e;
+  }
+}
